@@ -1,0 +1,25 @@
+// Headless DOM contract check; not a visual browser test.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const lab = require('./engine.js');
+const html = fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+const ui = html.match(/<script>\s*('use strict';[\s\S]*?)<\/script>/)[1];
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]).concat('exploreImpact');
+const make=(id)=>({id,value:'',innerHTML:'',textContent:'',className:'',hidden:false,attributes:{},events:{},dataset:{},classList:{toggle(){}},addEventListener(e,fn){this.events[e]=fn},setAttribute(k,v){this.attributes[k]=v},removeAttribute(k){delete this.attributes[k]}});
+const elements=Object.fromEntries(ids.map(id=>[id,make(id)]));
+Object.assign(elements.period,{value:'8'});Object.assign(elements.area,{value:'all'});Object.assign(elements.deflection,{value:'10'});Object.assign(elements.minutes,{value:'15'});Object.assign(elements.hourly,{value:'40'});
+const views=['overview','knowledge','impact','method'].map(x=>elements[x]);
+const nav=views.map(v=>Object.assign(make(v.id+'Tab'),{dataset:{view:v.id}}));
+const examples=[Object.assign(make('ex'),{dataset:{query:'401 API token authentication'}})];
+let download;
+const sandbox={SupportLab:lab,document:{getElementById(id){assert.ok(elements[id],`missing element ${id}`);return elements[id]},querySelectorAll(q){return q==='.view'?views:q==='.nav button'?nav:examples},createElement(){return {click(){download=this.download}}}},window:{scrollTo(){}},URL:{createObjectURL(){return 'blob:test'},revokeObjectURL(){}},Blob,Intl,setTimeout(fn){fn()},console};
+vm.runInNewContext(ui,sandbox);
+assert.match(elements.metrics.innerHTML,/Support contacts/);assert.match(elements.topicRows.innerHTML,/Integrations &amp; APIs/);assert.ok(elements.trend.innerHTML.includes('bar other'));
+elements.period.value='4';elements.period.events.change();assert.match(elements.scope.textContent,/4 weeks/);
+nav[1].events.click();assert.equal(elements.overview.hidden,true);assert.equal(elements.knowledge.hidden,false);examples[0].events.click();assert.match(elements.results.innerHTML,/KB-301/);
+elements.query.value='unobtainium banana';elements.searchForm.events.submit({preventDefault(){}});assert.match(elements.results.textContent,/No relevant source/);
+nav[2].events.click();elements.deflection.value='20';elements.deflection.events.input();assert.equal(elements.defOut.textContent,'20%');elements.reset.events.click();assert.equal(elements.defOut.textContent,'10%');
+elements.export.events.click();assert.equal(download,'synthetic-support-summary.csv');
+console.log('PASS: UI contract — overview controls, view switching, example search, unmatched search, scenario input/reset and CSV download handler.');
