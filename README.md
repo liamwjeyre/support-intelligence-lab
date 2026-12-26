@@ -3,6 +3,20 @@
 **Independent portfolio prototype — Liam Worthington-Eyre**  
 AI-assisted development · synthetic data · no employer affiliation or production claims
 
+## Personal project case study
+
+[Read the full case study](https://liamwjeyre.github.io/support-intelligence-lab/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/support-intelligence-lab/)
+
+**Turn recurring customer contacts into a better self-service experience.**
+
+- **Business problem:** Support volume on its own does not reveal whether documentation is findable, useful or simply missing. A manager can see a high-contact theme without knowing where to intervene. I wanted an evidence-led way to turn support demand into a prioritised improvement backlog.
+- **Experience informing the design:** At Shopify, I developed an internal pattern-analysis tool linking customer contacts with self-help activity to identify documentation opportunities. Leading enterprise support specialists taught me to look beyond individual ticket metrics and consider recurring customer friction, root causes and the usefulness of shared knowledge.
+- **Solution decision:** I chose a transparent priority heuristic rather than an opaque recommendation model. The lab pairs separate contact and self-service populations, ranks opportunity themes, retrieves fictional knowledge articles and then lets a leader test capacity assumptions. The ranking is a starting point for investigation, not evidence that a specific article caused lower contact volume.
+- **Enterprise implementation proposal:** Agree one contact theme and an authorised, comparable baseline with support, knowledge-management and analytics owners. Review representative customer journeys, validate the knowledge gap, then pilot an article or retrieval improvement with a defined cohort. Compare changes in contact rate, quality and customer outcomes; assign ownership for documentation and scale only when evidence supports the intervention.
+- **Success measures:** Repeat contact rate, Self-service success, Service quality, Capacity released.
+
+**Prototype evidence (not production results):** The live prototype uses 12 weeks of fictional demand data and 10 invented knowledge articles. The ranking, retrieval and scenario calculations are inspectable and tested. No contact reduction, customer outcome or saving is claimed as an actual Shopify result.
+
 ## Executive summary
 
 Enterprise support teams commonly have multiple information sources and recurring customer contacts. This original demonstration connects four stages of an evidence-led improvement workflow: analyse support demand; prioritise potential knowledge gaps; retrieve relevant knowledge; and model operational capacity. It is designed to stimulate a credible interview discussion about AI enablement, customer operations and business transformation.
