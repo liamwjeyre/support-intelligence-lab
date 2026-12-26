@@ -66,3 +66,7 @@ The retrieval engine is deliberately transparent and deterministic. It is not a 
 ## Portfolio integrity
 
 This is an original, independent prototype built with AI assistance for career development. It contains no employer code, customer data, confidential documents, employee records or claims of production deployment. Its synthetic results must not be described as actual performance improvements. Use the project to discuss problem framing, operational strategy, governance, testing and business value honestly.
+
+## Visual assets
+
+Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
