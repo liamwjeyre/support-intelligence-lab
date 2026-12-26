@@ -48,8 +48,13 @@
     const selected=themes.filter(t=>area==='all'||t.area===area);
     const total=(a,key)=>a.reduce((s,r)=>s+r[key],0);
     const contacts=total(visible,'contacts'), views=total(visible,'views'), success=total(visible,'success');
-    const summaries=selected.map(t=>{const rr=visible.filter(r=>r.theme===t.id);const c=total(rr,'contacts'),v=total(rr,'views'),s=total(rr,'success');return {...t,contacts:c,views:v,success:s,rate:pct(s,v),score:c*(v?safeRatio(v-s,v):0)};}).sort((a,b)=>b.score-a.score);
-    const weekly=Array.from({length:n},(_,i)=>13-n+i).map(week=>{const rr=visible.filter(r=>r.week===week);return {week,contacts:total(rr,'contacts'),views:total(rr,'views'),success:total(rr,'success')};});
+    const summaries=selected.map(t=>{const rr=visible.filter(r=>r.theme===t.id);
+      const c=total(rr,'contacts'),v=total(rr,'views'),s=total(rr,'success');
+      return {...t,contacts:c,views:v,success:s,rate:pct(s,v),score:c*(v?safeRatio(v-s,v):0)};
+    }).sort((a,b)=>b.score-a.score);
+    const weekly=Array.from({length:n},(_,i)=>13-n+i).map(week=>{const rr=visible.filter(r=>r.week===week);
+      return {week,contacts:total(rr,'contacts'),views:total(rr,'views'),success:total(rr,'success')};
+    });
     return {period:n,area,contacts,views,success,rate:pct(success,views),summaries,weekly};
   }
   function safeRatio(a,b){return b?a/b:0;}
@@ -57,7 +62,10 @@
     const terms=[...new Set(tokenize(query))];if(!terms.length)return [];
     const docs=articles.map(a=>({...a,titleTerms:tokenize(a.title),bodyTerms:tokenize(a.body)}));
     const df=Object.fromEntries(terms.map(term=>[term,docs.filter(d=>d.titleTerms.includes(term)||d.bodyTerms.includes(term)).length]));
-    return docs.map(d=>{const hits=terms.filter(t=>d.titleTerms.includes(t)||d.bodyTerms.includes(t));const score=hits.reduce((sum,t)=>sum+(Math.log((docs.length+1)/(df[t]+1))+1)*(d.titleTerms.includes(t)?2.4:1),0);return {id:d.id,title:d.title,body:d.body,theme:d.theme,updated:d.updated,matched:hits,score,coverage:hits.length/terms.length};}).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||b.coverage-a.coverage||a.id.localeCompare(b.id)).slice(0,limit);
+    return docs.map(d=>{const hits=terms.filter(t=>d.titleTerms.includes(t)||d.bodyTerms.includes(t));
+      const score=hits.reduce((sum,t)=>sum+(Math.log((docs.length+1)/(df[t]+1))+1)*(d.titleTerms.includes(t)?2.4:1),0);
+      return {id:d.id,title:d.title,body:d.body,theme:d.theme,updated:d.updated,matched:hits,score,coverage:hits.length/terms.length};
+    }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||b.coverage-a.coverage||a.id.localeCompare(b.id)).slice(0,limit);
   }
   function impact(contacts,deflection,minutes,hourly){
     const clamp=(n,min,max)=>Math.min(max,Math.max(min,Number(n)||0));
