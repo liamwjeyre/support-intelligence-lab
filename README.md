@@ -1,21 +1,17 @@
 # Support Intelligence Lab
 
-**Independent portfolio prototype — Liam Worthington-Eyre**  
+**Independent portfolio prototype: Liam Worthington-Eyre**  
 AI-assisted development · synthetic data · no employer affiliation or production claims
 
-## Personal project case study
+## Why I care about repeat contacts
 
-[Read the full case study](https://liamwjeyre.github.io/support-intelligence-lab/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/support-intelligence-lab/)
+One of the things I look at in support is why the same question keeps coming back. I developed a tool at Shopify that linked customer-contact patterns and self-help activity to surface documentation gaps. The idea for this lab came directly from that kind of problem.
 
-**Turn recurring customer contacts into a better self-service experience.**
+The dashboard ranks themes using separate contact and self-service populations, lets me inspect fictional knowledge articles and then models what a reduction in demand might mean for capacity. I chose a simple, inspectable calculation rather than pretending the tool can identify cause and effect from a dashboard.
 
-- **Business problem:** Support volume on its own does not reveal whether documentation is findable, useful or simply missing. A manager can see a high-contact theme without knowing where to intervene. I wanted an evidence-led way to turn support demand into a prioritised improvement backlog.
-- **Experience informing the design:** At Shopify, I developed an internal pattern-analysis tool linking customer contacts with self-help activity to identify documentation opportunities. Leading enterprise support specialists taught me to look beyond individual ticket metrics and consider recurring customer friction, root causes and the usefulness of shared knowledge.
-- **Solution decision:** I chose a transparent priority heuristic rather than an opaque recommendation model. The lab pairs separate contact and self-service populations, ranks opportunity themes, retrieves fictional knowledge articles and then lets a leader test capacity assumptions. The ranking is a starting point for investigation, not evidence that a specific article caused lower contact volume.
-- **Enterprise implementation proposal:** Agree one contact theme and an authorised, comparable baseline with support, knowledge-management and analytics owners. Review representative customer journeys, validate the knowledge gap, then pilot an article or retrieval improvement with a defined cohort. Compare changes in contact rate, quality and customer outcomes; assign ownership for documentation and scale only when evidence supports the intervention.
-- **Success measures:** Repeat contact rate, Self-service success, Service quality, Capacity released.
+Start with 12 weeks of fictional data and 10 invented articles. The scenario is a way to discuss evidence, quality and potential value, not a claim that contact volumes or costs fell at Shopify.
 
-**Prototype evidence (not production results):** The live prototype uses 12 weeks of fictional demand data and 10 invented knowledge articles. The ranking, retrieval and scenario calculations are inspectable and tested. No contact reduction, customer outcome or saving is claimed as an actual Shopify result.
+[Read the case study](https://liamwjeyre.github.io/support-intelligence-lab/case-study.html) · [Try the demo](https://liamwjeyre.github.io/support-intelligence-lab/)
 
 ## Executive summary
 
@@ -69,4 +65,4 @@ This is an original, independent prototype built with AI assistance for career d
 
 ## Visual assets
 
-Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
+The artwork, icons and sharing images live in the [portfolio assets folder](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). For a local preview with the original styling, put that folder alongside this project so the relative `../assets/` paths work. The app logic does not need the artwork.
